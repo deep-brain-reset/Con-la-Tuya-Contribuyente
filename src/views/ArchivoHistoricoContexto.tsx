@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
+import HistorialTributario from '../components/HistorialTributario';
 import {
   BookOpen,
   Calendar,
@@ -184,6 +185,8 @@ export default function ArchivoHistoricoContexto() {
           </div>
         </div>
       </div>
+
+      <HistorialTributario />
 
       {/* Regla Epistemológica de Separación Probatoria */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">

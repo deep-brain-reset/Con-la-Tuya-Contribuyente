@@ -53,6 +53,12 @@ function SelectField({ label, options, value, onChange }: {
 }
 
 export default function ComparadorFacturas() {
+  React.useEffect(() => {
+    if (window.location.hash === '#comparar-facturas') {
+      document.getElementById('comparar-facturas')?.scrollIntoView();
+    }
+  }, []);
+
   const [values, setValues] = useState(blank);
   const [lines, setLines] = useState<Line[]>([]);
   const [nextId, setNextId] = useState(1);
@@ -96,7 +102,7 @@ export default function ComparadorFacturas() {
   const residual = difference - described;
 
   return <section aria-labelledby="comparar-facturas" className="space-y-5 rounded-2xl border border-slate-700 bg-slate-900 p-4 sm:p-6">
-    <h2 id="comparar-facturas" className="text-xl font-bold text-white">¿Por qué cambió tu factura y cuánto pesa en tu ingreso?</h2>
+    <h2 id="comparar-facturas" className="scroll-mt-32 text-xl font-bold text-white">¿Por qué cambió tu factura y cuánto pesa en tu ingreso?</h2>
     <p className="text-sm text-slate-300">Compará dos facturas de luz, gas, agua, otro servicio o una boleta de impuestos. Usá la misma cuenta y períodos de igual duración. Para comparar con ingresos mensuales, ingresá facturas mensuales o convertí los dos totales y sus renglones a un equivalente mensual.</p>
     <div className="flex flex-wrap items-center gap-3">
       <button type="button" onClick={loadExample} className="rounded-lg border border-cyan-700 px-3 py-2 text-sm font-semibold text-cyan-200">Ver ejemplo con boletas ficticias</button>
