@@ -23,6 +23,7 @@ export default function FacturasServiciosSubsidios() {
         </p>
       </header>
       <ComparadorFacturas />
+      <a className="inline-block text-sm font-semibold text-cyan-300 underline" href="/archivo-historico#historial-tributario">Ver quién creó, subió, bajó o prorrogó cada tributo en el Archivo Histórico</a>
       <ServiciosVerificados />
       <section aria-labelledby="revisar-boleta" className="bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4">
         <h2 id="revisar-boleta" className="text-xl font-bold text-white">Cómo documentar un posible cobro duplicado</h2>
