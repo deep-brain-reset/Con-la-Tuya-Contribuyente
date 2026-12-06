@@ -5,6 +5,7 @@
 import React from 'react';
 import { ReceiptText } from 'lucide-react';
 import ServiciosVerificados from '../components/ServiciosVerificados';
+import ComparadorFacturas from '../components/ComparadorFacturas';
 
 export default function FacturasServiciosSubsidios() {
   return (
@@ -21,6 +22,7 @@ export default function FacturasServiciosSubsidios() {
           Electricidad, gas, agua y ABL: qué documentan las fuentes oficiales y qué falta comprobar antes de afirmar que un cargo se repite o es ilegal.
         </p>
       </header>
+      <ComparadorFacturas />
       <ServiciosVerificados />
       <section aria-labelledby="revisar-boleta" className="bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4">
         <h2 id="revisar-boleta" className="text-xl font-bold text-white">Cómo documentar un posible cobro duplicado</h2>
