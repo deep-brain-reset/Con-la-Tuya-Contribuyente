@@ -1,10 +1,5 @@
-# Integración de patrimonio y justicia clara
+# Patrimonio, justicia y auditorías temáticas
 
-Rama: feat/patrimonio-justicia-clara.
+El Registro Político incorpora un glosario judicial y muestra la cobertura documental de declaraciones juradas. Cada comparación exige datos verificados y compatibles. Los períodos sin cifras publicadas preservan el estado de información insuficiente.
 
-Se incorporan módulos reutilizables sin alterar vistas existentes.
-
-- `src/lib/judicialExplicado.ts`: estados procesales y causales en lenguaje ciudadano. Para mostrar un caso real, se requiere resolución y estado verificados; el texto es orientativo.
-- `src/lib/patrimonioComparador.ts`: compara activos menos pasivos entre dos DDJJ verificadas, y opcionalmente ajusta por índices de precios suministrados y documentados.
-
-Pendiente: conectar módulos a RegistroPolitico, obtener DDJJ y fallos auténticos, validar UX, ejecutar tests y desplegar. No hay datos personales nuevos ni causas judiciales inventadas.
+Pauta Publicitaria enlaza las series históricas nacionales. La carga de operaciones individuales está pendiente y el total se muestra como «Sin datos». El inventario CONICET incorpora una ficha inicial sobre ARVAC con fuente institucional y financiamiento individual pendiente de verificar.

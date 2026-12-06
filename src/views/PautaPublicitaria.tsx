@@ -29,7 +29,8 @@ export default function PautaPublicitaria() {
     [r.organismo, r.jurisdiccion, r.beneficiarioLegal, r.medioOCanal, r.figura || '']
       .join(' ').toLocaleLowerCase('es-AR').includes(query.toLocaleLowerCase('es-AR').trim())
   ), [query]);
-  const totalVerificado = records.reduce((n, r) => n + (r.montoArs ?? 0), 0);
+  const montosDocumentados = records.flatMap(r => r.montoArs === null ? [] : [r.montoArs]);
+  const totalVerificado = montosDocumentados.reduce((total, amount) => total + amount, 0);
   return (
     <section className="space-y-6 max-w-6xl mx-auto">
       <header className="space-y-3">
@@ -44,12 +45,12 @@ export default function PautaPublicitaria() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div className="rounded-xl border border-slate-800 p-4"><p className="text-xs text-slate-400">Operaciones verificadas cargadas</p><strong className="text-2xl">{records.length}</strong></div>
-        <div className="rounded-xl border border-slate-800 p-4"><p className="text-xs text-slate-400">Total documental cargado (ARS nominales)</p><strong className="text-xl">{formato(totalVerificado)}</strong><p className="text-xs text-slate-500">No representa el gasto estatal total</p></div>
+        <div className="rounded-xl border border-slate-800 p-4"><p className="text-xs text-slate-400">Total documental cargado (ARS nominales)</p><strong className="text-xl">{montosDocumentados.length ? formato(totalVerificado) : 'Sin datos'}</strong><p className="text-xs text-slate-500">No representa el gasto estatal total</p></div>
         <div className="rounded-xl border border-slate-800 p-4"><p className="text-xs text-slate-400">Pagos personales comprobados</p><strong className="text-2xl">{records.filter(r => typeof r.montoPersonalArs === 'number').length}</strong></div>
       </div>
-      <label className="block text-sm text-slate-300">Buscar organismo, medio o figura
+      {REGISTROS_PAUTA.length > 0 && <label className="block text-sm text-slate-300">Buscar organismo, medio o figura
         <span className="mt-2 flex items-center gap-2 rounded-xl border border-slate-700 px-3"><Search size={18} /><input className="w-full bg-transparent py-3 outline-none" value={query} onChange={e => setQuery(e.target.value)} placeholder="Ej.: nombre de un canal o periodista" /></span>
-      </label>
+      </label>}
       {records.length ? records.map(r => (
         <article key={r.id} className="rounded-xl border border-slate-800 p-4 space-y-2">
           <h2 className="font-semibold">{r.medioOCanal}</h2>
@@ -59,9 +60,11 @@ export default function PautaPublicitaria() {
           <p className="text-sm">Percepción personal: {typeof r.montoPersonalArs === 'number' ? formato(r.montoPersonalArs) : 'No acreditada'}</p>
           <a className="inline-flex items-center gap-1 text-emerald-400 underline text-sm" href={r.fuenteUrl} target="_blank" rel="noopener noreferrer">{r.fuenteTitulo} <ExternalLink size={13} /></a>
         </article>
-      )) : <div className="rounded-xl border border-slate-800 p-6 text-slate-300 text-sm">Todavía no hay pagos individuales documentados y verificados cargados en este módulo. No se muestran estimaciones ni rankings inventados.</div>}
+      )) : <div className="rounded-xl border border-slate-800 p-6 text-slate-300 text-sm">{REGISTROS_PAUTA.length ? 'No hay registros que coincidan con tu búsqueda.' : 'La carga de operaciones individuales está pendiente.'}</div>}
       <div className="text-sm text-slate-300 space-y-2">
-        <h2 className="text-lg font-semibold text-white">Cómo se audita</h2>
+        <h2 className="text-lg font-semibold text-white">Fuentes y método</h2>
+        <p>El portal nacional reúne publicaciones históricas con montos, anexos y descargas por semestre.</p>
+        <a className="inline-flex items-center gap-1 text-emerald-400 underline" href="https://www.argentina.gob.ar/jefatura/pautaoficial">Consultar la distribución oficial y los archivos históricos <ExternalLink size={13} /></a>
         <p>Para cada pago: jurisdicción, organismo, campaña, período, expediente, orden de publicidad, proveedor con razón social/CUIT cuando corresponda, monto, moneda, fecha, comprobante y URL de origen. Se distinguen contratos adjudicados, pagos efectivamente realizados y observaciones de anuncios.</p>
         <p>La comparación histórica debe distinguir pesos corrientes y valores ajustados por inflación; no sumar montos de distintos períodos sin explicitar la metodología.</p>
       </div>
