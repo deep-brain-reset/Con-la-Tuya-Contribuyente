@@ -5,6 +5,14 @@
 
 import { Jurisdiction } from '../types';
 
+/**
+ * Conciliación 10/12/2026 (issue #4): las autoridades municipales se revisaron contra prensa
+ * y, cuando existe, el portal oficial; el detalle por registro está en `conciliacionFuentes.ts`.
+ * `budgetAvailable`, `debtAmount` y `publicEmployeesCount` NO tienen fuente específica por
+ * registro: no se muestran en la interfaz y no deben citarse ni compararse hasta conciliarlas
+ * (ver JURISDICTION_FIGURE_FLAGS). En particular, 52 y 15,4 billones (Nación y PBA) no
+ * equivalen a los 148,069 y 43,021 billones de las leyes de presupuesto 2026.
+ */
 export const JURISDICTIONS: Jurisdiction[] = [
   {
     id: 'nacion',
@@ -602,14 +610,14 @@ export const JURISDICTIONS: Jurisdiction[] = [
     name: 'Avellaneda',
     level: 'municipality',
     parentId: 'pba',
-    authorityName: 'Jorge Ferraresi',
-    authorityParty: 'Unión por la Patria',
-    authorityPeriod: '2023 - 2027',
+    authorityName: 'Magdalena Sierra',
+    authorityParty: 'No verificado con documento primario',
+    authorityPeriod: 'Desde 03/07/2026 (tras la renuncia de Jorge Ferraresi; mandato 2023 - 2027)',
     budgetAvailable: 155000000000,
     debtAmount: 3500000000,
     publicEmployeesCount: 6400,
     activeTaxesCount: 13,
-    sources: ['https://mda.gob.ar'],
+    sources: ['https://mda.gob.ar', 'https://www.perfil.com/noticias/politica/magdalena-sierra-asumio-como-intendenta-tras-la-renuncia-de-jorge-ferraresi.phtml'],
     confidenceLevel: 'B',
     summary: 'Zona portuaria e histórica industrial del AMBA Sur. Cuenta con amplias tasas sobre habilitaciones, almacenamiento logística e introduce tributaciones diferenciadas contra hipermercados.',
     isBaseDemo: false
@@ -636,14 +644,14 @@ export const JURISDICTIONS: Jurisdiction[] = [
     name: 'Quilmes',
     level: 'municipality',
     parentId: 'pba',
-    authorityName: 'Mayra Mendoza',
-    authorityParty: 'La Cámpora (UP)',
-    authorityPeriod: '2023 - 2027',
+    authorityName: 'Eva Mieri',
+    authorityParty: 'No verificado con documento primario',
+    authorityPeriod: 'Desde 10/12/2025 (licencia de Mayra Mendoza para asumir banca legislativa; mandato 2023 - 2027)',
     budgetAvailable: 165000000000,
     debtAmount: 4200000000,
     publicEmployeesCount: 7800,
     activeTaxesCount: 14,
-    sources: ['https://www.quilmes.gov.ar'],
+    sources: ['https://www.quilmes.gov.ar', 'https://www.letrap.com.ar/politica/sucesiones-buenos-aires-quienes-reemplazan-los-intendentes-que-asumieron-cargos-legislativos-n5420690'],
     confidenceLevel: 'B',
     summary: 'Segunda aglomeración del AMBA Sur. Posee una variada combinación de cordón comercial y pymes industriales. Destaca por cobrar tributación integrada en boletas de servicios privados de energía.',
     isBaseDemo: false
@@ -670,14 +678,14 @@ export const JURISDICTIONS: Jurisdiction[] = [
     name: 'Almirante Brown',
     level: 'municipality',
     parentId: 'pba',
-    authorityName: 'Mariano Cascallares',
-    authorityParty: 'Unión por la Patria',
-    authorityPeriod: '2023 - 2027',
+    authorityName: 'Juan José Fabiani',
+    authorityParty: 'No verificado con documento primario',
+    authorityPeriod: 'Desde 10/12/2025 (Mariano Cascallares asumió como diputado provincial; mandato 2023 - 2027)',
     budgetAvailable: 142000000000,
     debtAmount: 2800000000,
     publicEmployeesCount: 6100,
     activeTaxesCount: 12,
-    sources: ['https://www.almirantebrown.gov.ar'],
+    sources: ['https://www.almirantebrown.gov.ar', 'https://www.letrap.com.ar/politica/sucesiones-buenos-aires-quienes-reemplazan-los-intendentes-que-asumieron-cargos-legislativos-n5420690'],
     confidenceLevel: 'C',
     summary: 'AMBA Sur. Destaca el parque industrial de Burzaco como fuente de recursos impositivos propios junto a tasas de alumbrado unificadas que encarecen el consumo de los hogares.',
     isBaseDemo: false
@@ -689,7 +697,7 @@ export const JURISDICTIONS: Jurisdiction[] = [
     parentId: 'pba',
     authorityName: 'Carlos Balor',
     authorityParty: 'Partido Justicialista',
-    authorityPeriod: 'Desde 2025 (sucesión)',
+    authorityPeriod: 'Desde 11/2025 (tras el fallecimiento de Juan José Mussi el 24/11/2025; hasta 2027)',
     budgetAvailable: 115000000000,
     debtAmount: 1200000000,
     publicEmployeesCount: 4800,
@@ -740,7 +748,7 @@ export const JURISDICTIONS: Jurisdiction[] = [
     parentId: 'pba',
     authorityName: 'Rodrigo Aybar',
     authorityParty: 'No verificado',
-    authorityPeriod: 'Interino desde 2025',
+    authorityPeriod: 'Desde 10/12/2025 (Diego Valenzuela asumió como senador provincial; mandato 2023 - 2027)',
     budgetAvailable: 105000000000,
     debtAmount: 800000000,
     publicEmployeesCount: 4200,
@@ -840,14 +848,14 @@ export const JURISDICTIONS: Jurisdiction[] = [
     name: 'José C. Paz',
     level: 'municipality',
     parentId: 'pba',
-    authorityName: 'Mario Ishii',
-    authorityParty: 'Unión por la Patria',
-    authorityPeriod: '2023 - 2027',
+    authorityName: 'Lorena Espina',
+    authorityParty: 'No verificado con documento primario',
+    authorityPeriod: 'Desde 10/12/2025 (Mario Ishii asumió como senador provincial; mandato 2023 - 2027)',
     budgetAvailable: 94000000000,
     debtAmount: 3200000000,
     publicEmployeesCount: 4600,
     activeTaxesCount: 12,
-    sources: ['https://www.josecpaz.gob.ar'],
+    sources: ['https://www.josecpaz.gob.ar', 'https://www.letrap.com.ar/politica/sucesiones-buenos-aires-quienes-reemplazan-los-intendentes-que-asumieron-cargos-legislativos-n5420690'],
     confidenceLevel: 'C',
     summary: 'Bajo perfil de recaudación propia per cápita en el AMBA Oeste. Depende altamente del financiamiento federal y provincial, y mantiene controles de abasto local y tasas de cementerios.',
     isBaseDemo: false
@@ -892,13 +900,13 @@ export const JURISDICTIONS: Jurisdiction[] = [
     level: 'municipality',
     parentId: 'pba',
     authorityName: 'Guillermo Montenegro',
-    authorityParty: 'PRO (Juntos por el Cambio)',
-    authorityPeriod: '2023 - 2027',
+    authorityParty: 'No verificado con documento primario (la prensa lo identifica con La Libertad Avanza)',
+    authorityPeriod: '2023 - 2027 (reasumió el 07/10/2026; Agustín Neme fue intendente interino desde el 10/12/2025)',
     budgetAvailable: 210000000000,
     debtAmount: 5200000000,
     publicEmployeesCount: 9200,
     activeTaxesCount: 14,
-    sources: ['https://www.mardelplata.gob.ar'],
+    sources: ['https://www.mardelplata.gob.ar', 'https://www.lacapitalmdp.com/en-su-vuelta-a-la-intendencia-montenegro-brindara-una-conferencia-de-prensa/'],
     confidenceLevel: 'B',
     summary: 'Polo turístico y pesquero de escala nacional. Cobra fuertes derechos de publicidad, de uso de playas, tasa de seguridad e higiene a la hotelería y pesquería, y tasas de alumbrado.',
     isBaseDemo: false
@@ -961,7 +969,7 @@ export const JURISDICTIONS: Jurisdiction[] = [
     parentId: 'pba',
     authorityName: 'Juan Fiorini',
     authorityParty: 'No verificado',
-    authorityPeriod: 'Desde 2025 (sucesión)',
+    authorityPeriod: 'Desde 10/12/2025 (licencia de Pablo Petrecca para asumir como senador provincial; mandato 2023 - 2027)',
     budgetAvailable: 58000000000,
     debtAmount: 180000000,
     publicEmployeesCount: 2400,
@@ -996,16 +1004,17 @@ export const JURISDICTIONS: Jurisdiction[] = [
     name: 'Municipio de Santiago del Estero (Capital)',
     level: 'municipality',
     parentId: 'santiago_estero',
-    authorityName: 'Norma Fuentes',
+    authorityName: 'Mario Benavente',
     authorityParty: 'Frente Cívico por Santiago',
-    authorityPeriod: '2022 - 2026',
+    authorityPeriod: '2026 - 2030 (asumió el 31/10/2026)',
     budgetAvailable: 78000000000,
     debtAmount: 0, // Registrado sin deuda financiera activa relevante
     publicEmployeesCount: 4500,
     activeTaxesCount: 10,
     sources: [
       'https://santiagociudad.gov.ar',
-      'https://santiagociudad.gov.ar/tramites/tasas-municipales'
+      'https://santiagociudad.gov.ar/tramites/tasas-municipales',
+      'https://diariopanorama.com/noticia/571409/mario-benavente-asumio-como-intendente-capital-principales-ejes-gestion'
     ],
     confidenceLevel: 'C',
     summary: 'Municipio capital de la provincia. Sus ingresos dependen críticamente de las transferencias provinciales, aplicando tasas a la propiedad inmueble y comercio local.',
