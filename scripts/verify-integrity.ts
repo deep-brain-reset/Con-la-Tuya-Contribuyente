@@ -20,6 +20,11 @@ import { INFLATION_SERIES, CURRENT_INFLATION_2026 } from '../src/data/inflacion'
 import { SPENDING_JURISDICTIONS, PUBLIC_PURCHASES } from '../src/data/gastoPublico';
 import { POLITICAL_TRANSPARENCY } from '../src/data/transparenciaPolitica';
 import { EXECUTIVE_AUTHORITIES_2026 } from '../src/data/autoridadesEjecutivas2026';
+import {
+  EXECUTIVE_AUTHORITY_RECONCILIATION,
+  MUNICIPAL_AUTHORITY_RECONCILIATION,
+  FISCAL_SOURCE_MATRIX
+} from '../src/data/conciliacionFuentes';
 import { PRODUCTS } from '../src/data/productos';
 import { VOTING_SESSIONS } from '../src/data/votacionesParlamentarias';
 import { CALCULADORA_NORMATIVE_SOURCES } from '../src/data/parametrosCalculadoraFiscal';
@@ -345,6 +350,46 @@ runTest('Línea de Tiempo Histórica Unificada (1946–2026), Hemeroteca de Port
     totalComparisons += evt.beforeAfterComparisons.length;
   }
   return `${HISTORICAL_EVENTS_1946_2026.length} hitos (1946–2026), ${totalFrontPages} portadas históricas de diarios, ${totalComparisons} matrices Antes/Después/Acción y ${HISTORICAL_EVENT_RELATIONS.length} relaciones históricas verificadas`;
+});
+
+// 17. Conciliación de autoridades y fuentes fiscales (issue #4)
+runTest('Conciliación de autoridades y fuentes fiscales con fecha real y fuente específica', () => {
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+  const today = new Date().toISOString().slice(0, 10);
+  const verifiedDates = new Set<string>();
+  for (const a of EXECUTIVE_AUTHORITIES_2026) {
+    const url = new URL(a.roleSource.url);
+    assert.equal(url.protocol, 'https:', `${a.id}: fuente sin HTTPS`);
+    assert.ok(!url.pathname.includes('historico'), `${a.id}: no usar páginas de archivo histórico como fuente del cargo vigente`);
+    assert.ok(!/portal oficial de la jurisdicci/i.test(a.roleSource.label), `${a.id}: etiqueta genérica de portal`);
+    assert.ok(a.roleSource.label.includes(a.jurisdiction.split(',')[0].replace('Provincia de ', '')) || a.level !== 'Provincia', `${a.id}: la etiqueta debe nombrar la jurisdicción`);
+    assert.ok(isoDate.test(a.roleSource.verifiedAt) && a.roleSource.verifiedAt <= today, `${a.id}: verifiedAt inválido`);
+    assert.equal(a.partySource, undefined, `${a.id}: no marcar partido como verificado sin documento primario`);
+    verifiedDates.add(a.roleSource.verifiedAt);
+  }
+  assert.ok(verifiedDates.size > 1, 'Las fechas de verificación deben ser reales por autoridad, no una fecha común');
+  assert.equal(EXECUTIVE_AUTHORITY_RECONCILIATION.length, 25);
+  const municipalities = JURISDICTIONS.filter(j => j.level === 'municipality' && !j.isBaseDemo);
+  assert.equal(MUNICIPAL_AUTHORITY_RECONCILIATION.length, municipalities.length, 'Cada municipio debe tener fila de conciliación');
+  for (const m of municipalities) {
+    const row = MUNICIPAL_AUTHORITY_RECONCILIATION.find(r => r.jurisdictionId === m.id);
+    assert.ok(row, `Municipio ${m.id} sin conciliación`);
+    assert.equal(row.holder, m.authorityName, `Municipio ${m.id}: titular no coincide con la matriz`);
+    assert.equal(new URL(row.sourceUrl).protocol, 'https:');
+    assert.ok(isoDate.test(row.sourceDate) && row.sourceDate <= today, `Municipio ${m.id}: sourceDate inválido`);
+    assert.equal(row.partyStatus, 'pending_primary');
+  }
+  for (const row of FISCAL_SOURCE_MATRIX) {
+    assert.ok(isoDate.test(row.checkedAt) && row.checkedAt <= today, `${row.scope}/${row.dimensionId}: checkedAt inválido`);
+    assert.ok(row.period.length > 0 && row.unit.length > 0, `${row.scope}/${row.dimensionId}: falta período o unidad`);
+    if (row.status === 'published' || row.status === 'partial') {
+      assert.ok(row.sourceUrl && new URL(row.sourceUrl).protocol === 'https:', `${row.scope}/${row.dimensionId}: publicado sin URL exacta`);
+    }
+    assert.notEqual(row.status, 'not_published_confirmed', 'Ninguna dimensión tiene búsqueda documentada que confirme no publicación');
+  }
+  const changed = MUNICIPAL_AUTHORITY_RECONCILIATION.filter(r => r.evidence === 'changed').length;
+  const weak = MUNICIPAL_AUTHORITY_RECONCILIATION.filter(r => r.evidence === 'not_contradicted').length;
+  return `25 autoridades con ficha oficial (${verifiedDates.size} fechas distintas), ${municipalities.length} municipios conciliados (${changed} cambios, ${weak} sin confirmación leída) y ${FISCAL_SOURCE_MATRIX.length} fuentes fiscales con período y unidad`;
 });
 
 const failed = results.filter(r => !r.passed);

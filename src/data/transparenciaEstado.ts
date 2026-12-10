@@ -28,8 +28,15 @@ export interface StateTransparencyProfile {
 }
 
 const CHECKED_AT = '2026-09-13';
+// Fechas de consulta de la conciliación de diciembre 2026 (issue #4). Ver conciliacionFuentes.ts.
+const PROV_EXECUTION_CHECKED_AT = '2026-12-07';
+const PROV_FUNCTION_CHECKED_AT = '2026-11-23';
+const PROV_BUDGETS_CHECKED_AT = '2026-12-02';
+const PROV_PAYROLL_CHECKED_AT = '2026-12-10';
 const PROV_EXECUTION = 'https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones';
 const PROV_FUNCTION = 'https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/gastos-por';
+const PROV_BUDGETS = 'https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/presupuestos';
+const PROV_PAYROLL = 'https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ocupacion-y';
 const PROV_OBJECT = 'https://www.argentina.gob.ar/interior/subsecretaria-de-relaciones-con-provincias/informacion-presupuestaria';
 const PBA_BUDGET_2026 = 'https://normas.gba.gob.ar/ar-b/ley/2025/15557/554023';
 const PBA_EXECUTION_2026 = 'https://www.gba.gob.ar/economia/direccion_provincial_de_presupuesto_publico/ejecucion_presupuestaria';
@@ -85,9 +92,11 @@ export function makeProvincialTransparencyProfile(jurisdictionId: string, jurisd
     if (index >= 0) evidence[index] = item;
   };
 
-  set({ dimensionId: 'execution', status: 'published', sourceUrl: PROV_EXECUTION, sourceLabel: 'Secretaría de Hacienda — ejecuciones provinciales', checkedAt: CHECKED_AT, note: 'La fuente federal publica ejecución presupuestaria 2026 desagregada para las 24 jurisdicciones.' });
-  set({ dimensionId: 'functional', status: 'published', sourceUrl: PROV_FUNCTION, sourceLabel: 'Secretaría de Hacienda — gastos por finalidad y función', checkedAt: CHECKED_AT, note: 'Existe serie 2026 por jurisdicción y clasificación homogénea por finalidad y función.' });
-  set({ dimensionId: 'object', status: 'published', sourceUrl: PROV_OBJECT, sourceLabel: 'Información Presupuestaria Provincial', checkedAt: CHECKED_AT, note: 'La fuente oficial publica ejecuciones provinciales acumuladas por clasificación económica y por objeto del gasto.' });
+  set({ dimensionId: 'budget', status: 'partial', sourceUrl: PROV_BUDGETS, sourceLabel: 'Secretaría de Hacienda — presupuestos provinciales (esquema AIF)', checkedAt: PROV_BUDGETS_CHECKED_AT, note: `La fuente federal publica un archivo XLS por jurisdicción con el presupuesto aprobado por la legislatura (esquema ahorro-inversión-financiamiento). La página no indica el ejercicio ni la norma aprobatoria de cada archivo; la plataforma todavía no abrió el archivo de ${jurisdictionName} para confirmar que corresponda a 2026, ni lo contrastó con la ley provincial.` });
+  set({ dimensionId: 'execution', status: 'published', sourceUrl: PROV_EXECUTION, sourceLabel: 'Secretaría de Hacienda — ejecuciones provinciales (APNF)', checkedAt: PROV_EXECUTION_CHECKED_AT, note: 'La fuente federal publica ejecución 2026 acumulada y desagregada por jurisdicción en XLS; al momento de la consulta figuran sólo el I y II trimestre de 2026.' });
+  set({ dimensionId: 'functional', status: 'published', sourceUrl: PROV_FUNCTION, sourceLabel: 'Secretaría de Hacienda — gastos por finalidad y función (APNF)', checkedAt: PROV_FUNCTION_CHECKED_AT, note: 'Serie 2026 por jurisdicción con clasificación homogénea; al momento de la consulta figuran el I y II trimestre de 2026 (XLSX).' });
+  set({ dimensionId: 'object', status: 'published', sourceUrl: PROV_OBJECT, sourceLabel: 'Información Presupuestaria Provincial', checkedAt: CHECKED_AT, note: 'Registrada el 13/09/2026 como fuente de ejecuciones acumuladas por clasificación económica y objeto del gasto. El 10/12/2026 el sitio devolvió error y no pudo reverificarse; se conserva la fecha de la última consulta efectiva.' });
+  set({ dimensionId: 'payroll', status: 'partial', sourceUrl: PROV_PAYROLL, sourceLabel: 'Secretaría de Hacienda — ocupación y salarios provinciales', checkedAt: PROV_PAYROLL_CHECKED_AT, note: 'La fuente federal publica cargos ocupados, planta y gasto salarial medio por jurisdicción hasta 2025. No hay dato 2026 en esa fuente; no se verificaron todavía publicaciones provinciales propias.' });
 
   if (jurisdictionId === 'buenos_aires') {
     set({ dimensionId: 'budget', status: 'published', sourceUrl: PBA_BUDGET_2026, sourceLabel: 'Ley 15.557 — Presupuesto PBA 2026', checkedAt: CHECKED_AT, note: 'La Provincia de Buenos Aires tiene presupuesto 2026 publicado; la ley fija erogaciones corrientes y de capital por $43,021 billones.' });
