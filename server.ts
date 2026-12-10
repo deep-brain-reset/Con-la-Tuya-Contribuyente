@@ -9,6 +9,7 @@ import {
   EVIDENCE_VERIFICATIONS,
   EVIDENCE_REVISIONS
 } from "./src/data/repositorioEvidencia";
+import { ROUTE_ALIASES } from "./src/seo/routes";
 
 const CENSUS_THRESHOLD = 10_000;
 const CITY_POPULATION_BASE = "https://www.citypopulation.de/en/argentina";
@@ -203,7 +204,30 @@ async function startServer() {
   app.get("/api/georef/municipios", geoRateLimit, async (req, res) => { const provinceId = String(req.query.provinceId || ""); const georefProvinceId = provinceGeorefIds[provinceId]; if (!georefProvinceId) return res.status(400).json({ error: "provinceId inválido" }); try { res.json(await fetchJsonCached(`${GEOREF_BASE}/municipios.geojson?provincia=${encodeURIComponent(georefProvinceId)}`, 7 * 24 * 60 * 60 * 1000)); } catch (error) { console.error("Error Georef municipios:", error); res.status(503).json({ error: "No se pudo obtener la geometría oficial de municipios." }); } });
 
   if (process.env.NODE_ENV !== "production") { const vite = await createViteServer({ server: { middlewareMode: true }, appType: "spa" }); app.use(vite.middlewares); }
-  else { const distPath = path.join(process.cwd(), "dist"); app.use(express.static(distPath)); app.get("*", (_req, res) => res.sendFile(path.join(distPath, "index.html"))); }
+  else {
+    const distPath = path.join(process.cwd(), "dist");
+    // Cada sección prerenderizada vive en dist/<ruta>.html (p. ej. dist/mapa-tributario/buscador.html).
+    const prerenderedFile = (requestPath: string) => {
+      if (requestPath === "/" || !/^\/[a-z0-9/-]+$/.test(requestPath)) return null;
+      const file = path.join(distPath, `${requestPath}.html`);
+      return file.startsWith(distPath + path.sep) && fs.existsSync(file) ? file : null;
+    };
+    app.get("*", (req, res, next) => {
+      const query = req.originalUrl.slice(req.path.length);
+      const alias = ROUTE_ALIASES[req.path.replace(/\/+$/, "")];
+      if (alias) return res.redirect(301, alias + query);
+      if (req.path.length > 1 && req.path.endsWith("/")) {
+        const clean = req.path.replace(/\/+$/, "");
+        if (prerenderedFile(clean)) {
+          return res.redirect(301, clean + query);
+        }
+      }
+      const file = prerenderedFile(req.path);
+      return file ? res.sendFile(file) : next();
+    });
+    app.use(express.static(distPath, { redirect: false }));
+    app.get("*", (_req, res) => res.sendFile(path.join(distPath, "index.html")));
+  }
   app.listen(PORT, "0.0.0.0", () => console.log(`Server running on port ${PORT}`));
 }
 startServer();
