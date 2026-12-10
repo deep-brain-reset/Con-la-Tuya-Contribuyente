@@ -10,7 +10,7 @@
 ```mermaid
 flowchart TB
     subgraph Client["Frontend (React 19 + TypeScript + Tailwind 4)"]
-        Router["HashRouter (src/App.tsx)"]
+        Router["BrowserRouter (src/App.tsx)"]
         Nav["Navbar (15 ítems planos)"]
         Views["15 Vistas (src/views/*.tsx)\nLanding eager, resto React.lazy"]
         LocalStore["localStorage\n(8 claves en MapaTributarioDashboard)"]
