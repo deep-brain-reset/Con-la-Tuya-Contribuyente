@@ -79,20 +79,33 @@ Portfolio: https://deepbrainreset.com
 
 This repository is presented as a technical portfolio project demonstrating AI-assisted full-stack product development, React/TypeScript application architecture, interactive mapping and data visualisation.
 
-## Landing SEO and rendering
+## SEO, routes and prerendering
 
-The production build prerenders the homepage from the same React components used
-by the browser (`scripts/prerender.tsx`). Its text is available in the initial
-HTML without JavaScript; interactive features still need JavaScript. The browser
-hydrates the homepage and renders existing hash deep links separately. Other
-views are loaded on demand, so maps and charts are not part of the initial page
-load. No analytics identifiers or fiscal datasets were changed.
+Every section has its own path (`/tributos`, `/mapa-tributario/buscador`, …)
+served by `BrowserRouter`. Old hash links (`/#/tributos`) are rewritten to the
+real path in the browser before the app mounts, so existing bookmarks keep
+working.
 
-The sitemap intentionally lists only the homepage. Internal hash routes are not
-independent indexable URLs. A future migration must coordinate real paths, hosting
-fallbacks, old-link compatibility, per-page metadata and sitemap entries.
+`src/seo/routes.ts` is the single list of indexable sections with their title,
+description and canonical URL. The build (`scripts/prerender.tsx`) uses it to:
 
-Verification: `npm run lint`, `npm run build`, generated HTML and JSON-LD checks,
-and a DOM simulation of homepage hydration and navigation to methodology and back.
-A real-browser visual check remains pending. This improves content availability;
-it does not guarantee indexing, ranking or inclusion in AI answers.
+- render each section from the same React components the browser uses into
+  `dist/<path>.html` (for example `dist/mapa-tributario/buscador.html`), with its
+  own `<title>`, description, canonical, Open Graph and Twitter tags;
+- write `dist/sitemap.xml` with every indexable section.
+
+The browser hydrates the prerendered HTML. `/mapa` is the exception: Leaflet
+needs a browser, so its HTML carries the page frame and metadata, and the map
+renders on load. `/expedientes` and `/consultas` redirect (301) to
+`/observatorio` and `/contribucion`; `/admin/*` is marked `noindex`.
+
+`server.ts` serves `dist/<path>.html` for clean URLs, redirects trailing
+slashes, and falls back to `index.html` for other client routes. Any other host
+must do the same: serve `<path>.html` for `/<path>` (Netlify, Vercel
+`cleanUrls`, Cloudflare Pages and Firebase `cleanUrls` do this) and fall back
+to `index.html`.
+
+To add a section, add its `<Route>` in `src/App.tsx` and its entry in
+`src/seo/routes.ts`; the build fails if a section renders without content.
+This makes content available to crawlers; it does not guarantee indexing,
+ranking or inclusion in AI answers.

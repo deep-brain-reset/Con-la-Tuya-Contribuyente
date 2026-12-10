@@ -4,11 +4,12 @@
  */
 
 import React, { lazy, Suspense, useState } from 'react';
-import { HashRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Link, useNavigate, useLocation } from 'react-router-dom';
 import { Landmark, Heart, Github, Mail, ArrowUp } from 'lucide-react';
 
 import Navbar from './components/Navbar';
 import Landing from './views/Landing';
+import { INDEXABLE_ROUTES, resolveSeo } from './seo/routes';
 const MapaNacional = lazy(() => import('./views/MapaNacional'));
 const RegistroTributosAuditado = lazy(() => import('./views/RegistroTributosAuditado'));
 const CalculadoraFiscal = lazy(() => import('./views/CalculadoraFiscal'));
@@ -34,9 +35,9 @@ const ArchivoHistoricoContexto = lazy(() => import('./views/ArchivoHistoricoCont
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <AppContent />
-    </HashRouter>
+    </BrowserRouter>
   );
 }
 
@@ -85,89 +86,22 @@ export function AppContent() {
   const currentTab = location.pathname === '/' || location.pathname === '' ? 'landing' : location.pathname.substring(1);
 
   React.useEffect(() => {
-    let title = 'Impuestos y gasto público en Argentina | Con La Tuya, Contribuyente';
-    let description = 'Observatorio histórico, fiscal y político de Argentina (1946–actualidad): recaudación, impuestos, presupuestos, gastos, votaciones nominales, declaraciones públicas y auditoría ciudadana.';
-    const path = location.pathname;
-    if (path.startsWith('/mapa-tributario')) {
-      title = 'Mapa Tributario | Con La Tuya, Contribuyente';
-      description = 'Explorador del mapa tributario argentino por jurisdicción, normas legales, alícuotas y trazabilidad política verificada.';
-    } else if (path === '/observatorio' || path === '/expedientes') {
-      title = 'Observatorio Histórico (1946–2026) | Con La Tuya, Contribuyente';
-      description = 'Línea temporal fiscal y política 1946–2026, regímenes monetarios históricos y expedientes interactivos auditados con fuentes primarias.';
-    } else if (path === '/archivo-historico') {
-      title = 'Archivo Histórico, Hemeroteca y Contexto Social (1946–2026) | Con La Tuya, Contribuyente';
-      description = 'Línea de tiempo histórica unificada (1946–2026), portadas de diarios de época (Hemeroteca BNMM), matriz Antes decía → Después dijo → Después hizo y repositorio de evidencia independiente de URL.';
-    } else if (path === '/declaraciones') {
-      title = 'Archivo de Declaraciones y Comparador | Con La Tuya, Contribuyente';
-      description = 'Comparador contextual de declaraciones históricas de funcionarios públicos argentinos contrastadas con leyes, decretos y votaciones nominales.';
-    } else if (path === '/congruencia') {
-      title = 'Blog de Congruencia: Archivo TV/YouTube vs. Votos y Actos | Con La Tuya, Contribuyente';
-      description = 'Escrutinio multipardidario diario de archivos televisivos y de YouTube (TN, LN+, C5N, Diputados TV, Senado TV) frente a votos nominales, firmas y críticas cruzadas.';
-    } else if (path === '/auditorias') {
-      title = 'Auditorías Temáticas Sectoriales | Con La Tuya, Contribuyente';
-      description = 'Auditorías sectoriales de jubilaciones (SIPA), universidades nacionales, ciencia y CONICET, educación, salud, subsidios y contrataciones públicas.';
-    } else if (path === '/evidencia-vs-relato') {
-      title = 'Relato Mediático vs. Proceso Administrativo y Evidencia | Con La Tuya, Contribuyente';
-      description = 'Contraste diario independiente entre narrativas instaladas en medios o discursos políticos y el proceso legal, contable y administrativo real del Estado argentino.';
-    } else if (path === '/mapa') {
-      title = 'Mapa Nacional | Con La Tuya, Contribuyente';
-      description = 'Mapa interactivo de las 24 jurisdicciones provinciales, localidades censales y municipios con geometrías oficiales IGN/Georef.';
-    } else if (path === '/tributos') {
-      title = 'Registro Tributario | Con La Tuya, Contribuyente';
-      description = 'Registro auditado de impuestos nacionales, provinciales y tasas municipales con norma de creación y enlaces oficiales.';
-    } else if (path === '/inflacion') {
-      title = 'Inflación Histórica | Con La Tuya, Contribuyente';
-      description = 'Serie histórica de inflación en Argentina desde 1983 hasta la actualidad con fuentes del INDEC y BCRA.';
-    } else if (path === '/responsabilidad-politica') {
-      title = 'Responsabilidad Política | Con La Tuya, Contribuyente';
-      description = 'Trazabilidad parlamentaria y ejecutiva: quién propuso, quién votó nominalmente y quién promulgó cada reforma fiscal y previsional.';
-    } else if (path === '/calculadora') {
-      title = 'Calculadora de Presión Fiscal | Con La Tuya, Contribuyente';
-      description = 'Simulador de carga tributaria directa, previsional e indirecta sobre el ingreso mensual con referencias normativas verificadas.';
-    } else if (path === '/simulador') {
-      title = 'Simulador de Precio Final y Boletas | Con La Tuya, Contribuyente';
-      description = 'Desglose de impuestos nacionales, provinciales y tasas municipales contenidos en bienes de consumo y boletas de servicios en Argentina.';
-    } else if (path === '/boletas-y-subsidios') {
-      title = 'Impuestos en Luz, Gas, Agua y ABL | Con La Tuya, Contribuyente';
-      description = 'Casos documentados de tributos en servicios públicos, fuentes oficiales y criterios para distinguir acumulación económica, cobros duplicados e ilegalidad.';
-    } else if (path === '/politicos') {
-      title = 'Registro Político y Patrimonial | Con La Tuya, Contribuyente';
-      description = 'Fichas de autoridades ejecutivas y legislativas de las 24 jurisdicciones con fuentes oficiales, patrimonio y acciones fiscales.';
-    } else if (path === '/partidos') {
-      title = 'Integridad Partidaria desde 1983 | Con La Tuya, Contribuyente';
-      description = 'Registro de partidos y coaliciones políticas desde 1983 con resoluciones judiciales firmes y cobertura metodológica.';
-    } else if (path === '/pauta-publicitaria') {
-      title = 'Pauta Publicitaria Estatal | Con La Tuya, Contribuyente';
-      description = 'Registro documental de publicidad oficial por organismo, medio, proveedor y beneficiario comprobado.';
-    } else if (path === '/gasto') {
-      title = 'Gasto Público | Con La Tuya, Contribuyente';
-      description = 'Análisis de presupuesto aprobado vs. gasto ejecutado por jurisdicción, finalidad, compras públicas COMPR.AR y publicidad oficial.';
-    } else if (path === '/transparencia') {
-      title = 'Transparencia del Estado | Con La Tuya, Contribuyente';
-      description = 'Índice de disponibilidad documental verificada en Nación, las 23 provincias, CABA y municipios.';
-    } else if (path === '/metodologia') {
-      title = 'Metodología | Con La Tuya, Contribuyente';
-      description = 'Manual de neutralidad partidaria, niveles de evidencia, taxonomía epistémica y reglas de verificación documental.';
-    } else if (path === '/contribucion' || path === '/consultas') {
-      title = 'Consultas Ciudadanas y Gobernanza | Con La Tuya, Contribuyente';
-      description = 'Generador de solicitudes de acceso a la información pública (Ley 27.275), propuestas de evidencia y bitácora pública de correcciones.';
-    } else if (path === '/donacion') {
-      title = 'Sostener la Plataforma | Con La Tuya, Contribuyente';
-      description = 'Información para colaborar con el mantenimiento de servidores y preservación documental de Con La Tuya, Contribuyente.';
-    }
+    const { title, description, canonicalUrl, noindex } = resolveSeo(location.pathname);
     document.title = title;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', description);
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute('content', title);
-    const ogDesc = document.querySelector('meta[property="og:description"]');
-    if (ogDesc) ogDesc.setAttribute('content', description);
-    const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      const cleanPath = path === '/' ? '' : `/#${path}`;
-      canonical.setAttribute('href', `https://conlatuyacontribuyente.com${cleanPath}`);
-    }
+    const setAttr = (selector: string, attr: string, value: string) => {
+      document.querySelector(selector)?.setAttribute(attr, value);
+    };
+    setAttr('meta[name="description"]', 'content', description);
+    setAttr('meta[property="og:title"]', 'content', title);
+    setAttr('meta[property="og:description"]', 'content', description);
+    setAttr('meta[property="og:url"]', 'content', canonicalUrl);
+    setAttr('meta[name="twitter:title"]', 'content', title);
+    setAttr('meta[name="twitter:description"]', 'content', description);
+    setAttr('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
+    setAttr('link[rel="canonical"]', 'href', canonicalUrl);
   }, [location.pathname]);
+
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const handleNavigate = (tab: string, param?: string) => {
     navigate(tab === 'landing' ? '/' : `/${tab}`);
@@ -271,14 +205,14 @@ export function AppContent() {
           <div className="space-y-3 font-mono text-[11px]">
             <span className="font-bold text-white uppercase tracking-wider block text-[10px]">Políticas y Gobernanza</span>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-2">
-              <button onClick={() => handleNavigate('observatorio')} className="hover:text-white transition text-left cursor-pointer">Observatorio Histórico (1946–2026)</button>
-              <button onClick={() => handleNavigate('boletas-y-subsidios')} className="hover:text-white transition text-left cursor-pointer">Impuestos en Servicios</button>
-              <button onClick={() => handleNavigate('evidencia-vs-relato')} className="hover:text-white transition text-left cursor-pointer">Evidencia vs. Relato Mediático</button>
-              <button onClick={() => handleNavigate('congruencia')} className="hover:text-white transition text-left cursor-pointer">Blog de Congruencia (TV / YouTube)</button>
-              <button onClick={() => handleNavigate('auditorias')} className="hover:text-white transition text-left cursor-pointer">Auditorías Sectoriales (CONICET, SPU, SIPA)</button>
-              <button onClick={() => handleNavigate('metodologia')} className="hover:text-white transition text-left cursor-pointer">Manual de Neutralidad Partidaria</button>
-              <button onClick={() => handleNavigate('contribucion')} className="hover:text-white transition text-left cursor-pointer">Consultas Ley 27.275 y Correcciones</button>
-              <button onClick={() => handleNavigate('donacion')} className="flex items-center gap-1.5 hover:text-white transition text-left cursor-pointer text-emerald-400"><Heart className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400/20" /><span>Donar para Servidores</span></button>
+              <Link to="/observatorio" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Observatorio Histórico (1946–2026)</Link>
+              <Link to="/boletas-y-subsidios" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Impuestos en Servicios</Link>
+              <Link to="/evidencia-vs-relato" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Evidencia vs. Relato Mediático</Link>
+              <Link to="/congruencia" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Blog de Congruencia (TV / YouTube)</Link>
+              <Link to="/auditorias" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Auditorías Sectoriales (CONICET, SPU, SIPA)</Link>
+              <Link to="/metodologia" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Manual de Neutralidad Partidaria</Link>
+              <Link to="/contribucion" onClick={scrollToTop} className="hover:text-white transition text-left cursor-pointer">Consultas Ley 27.275 y Correcciones</Link>
+              <Link to="/donacion" onClick={scrollToTop} className="flex items-center gap-1.5 hover:text-white transition text-left cursor-pointer text-emerald-400"><Heart className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400/20" /><span>Donar para Servidores</span></Link>
             </div>
             <div className="pt-3 border-t border-slate-900/60 flex items-center gap-4 text-slate-600">
               <a href="https://github.com/deepbrainreset/Con-la-Tuya-Contribuyente" target="_blank" rel="noreferrer" className="hover:text-slate-400 transition" aria-label="Github link"><Github className="w-4 h-4" /></a>
@@ -286,6 +220,16 @@ export function AppContent() {
             </div>
           </div>
         </div>
+        <nav aria-label="Todas las secciones" className="max-w-7xl mx-auto mt-10 pt-6 border-t border-slate-900/60">
+          <span className="font-bold text-white uppercase tracking-wider font-mono text-[10px] block mb-3">Todas las secciones</span>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-4 gap-y-2 text-[11px]">
+            {INDEXABLE_ROUTES.map(route => (
+              <li key={route.path}>
+                <Link to={route.path} onClick={scrollToTop} className="hover:text-white transition">{route.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <div className="max-w-7xl mx-auto mt-10 pt-6 border-t border-slate-900/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] text-slate-600 font-mono text-center sm:text-left">
           <span>&copy; {new Date().getFullYear()} Con La Tuya Contribuyente. Licencia MIT de Código Libre.</span>
           <span>Desarrollado con fines pedagógicos y de auditoría pública.</span>

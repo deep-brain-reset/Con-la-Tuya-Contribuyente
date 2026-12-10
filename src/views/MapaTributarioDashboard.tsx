@@ -59,6 +59,10 @@ import {
 
 import { VOTING_SESSIONS } from '../data/votacionesParlamentarias';
 
+// En el prerender del build no hay localStorage: se usan los datos auditados iniciales.
+const readSaved = (key: string): string | null =>
+  typeof localStorage === 'undefined' ? null : localStorage.getItem(key);
+
 export default function MapaTributarioDashboard({ activeTab: propActiveTab }: { activeTab?: string }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -66,42 +70,42 @@ export default function MapaTributarioDashboard({ activeTab: propActiveTab }: { 
 
   // --- STATE PERSISTENCE IN LOCAL STORAGE ---
   const [jurisdictions, setJurisdictions] = useState<JurisdictionTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_jurisdictions');
+    const saved = readSaved('tax_map_jurisdictions');
     return saved ? JSON.parse(saved) : INITIAL_JURISDICTIONS;
   });
 
   const [tributes, setTributes] = useState<TributeTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_tributes');
+    const saved = readSaved('tax_map_tributes');
     return saved ? JSON.parse(saved) : INITIAL_TRIBUTES;
   });
 
   const [norms, setNorms] = useState<LegalNormTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_norms');
+    const saved = readSaved('tax_map_norms');
     return saved ? JSON.parse(saved) : INITIAL_LEGAL_NORMS;
   });
 
   const [traceability, setTraceability] = useState<PoliticalTraceabilityTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_traceability');
+    const saved = readSaved('tax_map_traceability');
     return saved ? JSON.parse(saved) : INITIAL_POLITICAL_TRACEABILITY;
   });
 
   const [votes, setVotes] = useState<PoliticianVoteTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_votes');
+    const saved = readSaved('tax_map_votes');
     return saved ? JSON.parse(saved) : INITIAL_POLITICIAN_VOTES;
   });
 
   const [history, setHistory] = useState<TributeHistoryTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_history');
+    const saved = readSaved('tax_map_history');
     return saved ? JSON.parse(saved) : INITIAL_TRIBUTE_HISTORY;
   });
 
   const [sources, setSources] = useState<SourceTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_sources');
+    const saved = readSaved('tax_map_sources');
     return saved ? JSON.parse(saved) : INITIAL_SOURCES;
   });
 
   const [logs, setLogs] = useState<VerificationLogTaxSchema[]>(() => {
-    const saved = localStorage.getItem('tax_map_logs');
+    const saved = readSaved('tax_map_logs');
     return saved ? JSON.parse(saved) : INITIAL_VERIFICATION_LOGS;
   });
 
