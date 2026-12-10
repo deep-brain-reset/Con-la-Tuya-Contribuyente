@@ -99,11 +99,12 @@ needs a browser, so its HTML carries the page frame and metadata, and the map
 renders on load. `/expedientes` and `/consultas` redirect (301) to
 `/observatorio` and `/contribucion`; `/admin/*` is marked `noindex`.
 
-`server.ts` serves `dist/<path>.html` for clean URLs, redirects trailing
-slashes, and falls back to `index.html` for other client routes. Any other host
-must do the same: serve `<path>.html` for `/<path>` (Netlify, Vercel
-`cleanUrls`, Cloudflare Pages and Firebase `cleanUrls` do this) and fall back
-to `index.html`.
+Production runs as a Cloudflare Worker with static assets (`wrangler.jsonc`):
+it serves `dist/<path>.html` for `/<path>`, falls back to `index.html` for other
+client routes, and the `previews` block lets pull requests build a preview with
+`wrangler preview`. The build writes `dist/.assetsignore` so the Express bundle
+is not published. `server.ts` (`npm start`) does the same for self-hosting and
+also redirects trailing slashes and the aliases above with 301.
 
 To add a section, add its `<Route>` in `src/App.tsx` and its entry in
 `src/seo/routes.ts`; the build fails if a section renders without content.

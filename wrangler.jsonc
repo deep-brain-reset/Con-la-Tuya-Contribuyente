@@ -1,0 +1,17 @@
+// Configuración del Worker que publica el sitio en Cloudflare.
+// Equivale a la que Wrangler generaba automáticamente (sitio estático + SPA),
+// con la carpeta de salida explícita para publicar las páginas prerenderizadas
+// de `npm run build`. El bloque `previews` habilita los builds de PR
+// (`wrangler preview`); queda vacío porque el sitio no usa bindings.
+{
+  "name": "con-la-tuya-contribuyente",
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}

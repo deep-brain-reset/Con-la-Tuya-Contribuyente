@@ -100,6 +100,9 @@ for (const route of INDEXABLE_ROUTES) {
   written.push(route.path);
 }
 
+// El bundle de Express (npm start) no debe publicarse como archivo estático en Cloudflare.
+await writeFile(new URL('.assetsignore', distDir), 'server.cjs\nserver.cjs.map\n');
+
 const lastmod = new Date().toISOString().slice(0, 10);
 await writeFile(new URL('sitemap.xml', distDir), buildSitemap(lastmod));
 
